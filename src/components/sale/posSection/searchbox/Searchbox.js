@@ -13,6 +13,27 @@ class SearchBox extends Component {
     products: []
   };
 
+  componentDidMount() {
+    window.addEventListener("keydown", this.handleGlobalKeyDown);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this.handleGlobalKeyDown);
+  }
+
+  handleGlobalKeyDown = event => {
+    if (event.key === "F2") {
+      event.preventDefault();
+      if (this.searchInputRef) {
+        this.searchInputRef.focus();
+      }
+    }
+
+    if (event.key === "Escape") {
+      this.setState({ searchText: "", products: [] });
+    }
+  };
+
   onChange = async e => {
     const searchText = e.target.value;
 
@@ -115,6 +136,9 @@ class SearchBox extends Component {
           onChange={this.onChange}
           onSelected={this.onSelected}
           datasource={products}
+          inputRef={input => {
+            this.searchInputRef = input;
+          }}
         />
       </Fragment>
     );

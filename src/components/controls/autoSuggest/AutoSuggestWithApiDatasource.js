@@ -91,7 +91,7 @@ class AutoSuggestWithApiDatasource extends Component {
   };
 
   render() {
-    const { width, onChange, searchText, onKeyDown } = this.props;
+    const { width, onChange, searchText, onKeyDown, inputRef } = this.props;
 
     return (
       <div>
@@ -103,6 +103,7 @@ class AutoSuggestWithApiDatasource extends Component {
           onFocus={this.onFocus}
           onBlur={this.onBlur}
           style={{ width }}
+          inputRef={inputRef}
         />
         {this.renderSuggestions()}
       </div>

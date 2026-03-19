@@ -8,12 +8,18 @@ const styles = theme => ({
     flexWrap: "wrap",
     width: "100%",
     height: "auto",
-    minHeight: "100%"
+    minHeight: "100%",
+    gap: "16px"
   },
   pos: {
-    width: "460px",
+    width: "420px",
     margin: "10px",
-    minHeight: "500px"
+    minHeight: "500px",
+    background: "#ffffff",
+    border: "1px solid #e6e8ef",
+    borderRadius: "8px",
+    padding: "12px",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.04)"
   },
   posContent: {
     minHeight: "100%",
@@ -22,7 +28,12 @@ const styles = theme => ({
   items: {
     flex: 1,
     margin: "20px",
-    minWidth: "300px"
+    minWidth: "300px",
+    background: "#ffffff",
+    border: "1px solid #e6e8ef",
+    borderRadius: "8px",
+    padding: "12px",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.04)"
   }
 });
 

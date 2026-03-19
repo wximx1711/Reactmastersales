@@ -2,10 +2,22 @@ import thunk from "redux-thunk";
 import { createStore, applyMiddleware } from "redux";
 import { createLogger } from "redux-logger";
 import reducers from "./reducers";
+import { setAuthorizationHeader } from "./utils";
 
-const persistedState = sessionStorage.getItem("appstate")
-  ? JSON.parse(sessionStorage.getItem("appstate"))
+const getPersistStorage = () =>
+  localStorage.getItem("rememberMe") === "true" ? localStorage : sessionStorage;
+
+const storage = getPersistStorage();
+const persistedState = storage.getItem("appstate")
+  ? JSON.parse(storage.getItem("appstate"))
   : {};
+
+const persistedToken = storage.getItem("token");
+if (persistedToken) {
+  setAuthorizationHeader(persistedToken, {
+    persist: localStorage.getItem("rememberMe") === "true"
+  });
+}
 
 const configureStore = () => {
   const middlewares = [];
@@ -22,7 +34,12 @@ const configureStore = () => {
 const store = configureStore();
 
 store.subscribe(() => {
-  sessionStorage.setItem("appstate", JSON.stringify(store.getState()));
+  const persistStorage = getPersistStorage();
+  persistStorage.setItem("appstate", JSON.stringify(store.getState()));
+
+  if (persistStorage === sessionStorage) {
+    localStorage.removeItem("appstate");
+  }
 });
 
 export default store;

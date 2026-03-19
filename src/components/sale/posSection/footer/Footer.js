@@ -18,6 +18,29 @@ class Footer extends Component {
     showNormalPopup: false
   };
 
+  componentDidMount() {
+    window.addEventListener("keydown", this.handleGlobalKeyDown);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this.handleGlobalKeyDown);
+  }
+
+  handleGlobalKeyDown = event => {
+    const { summary } = this.props;
+    const { showNormalPopup } = this.state;
+
+    if (event.key === "F4" && summary.noOfItems > 0) {
+      event.preventDefault();
+      this.normalSaleClick();
+    }
+
+    if (event.key === "Escape" && showNormalPopup) {
+      event.preventDefault();
+      this.handleNormalSaleClose();
+    }
+  };
+
   normalSaleClick = () => {
     this.setState({ showNormalPopup: true });
   };

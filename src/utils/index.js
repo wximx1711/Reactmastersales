@@ -25,12 +25,25 @@ const styled = Component => (style, options) => {
   return withStyles(styles, options)(StyledComponent);
 };
 
-const setAuthorizationHeader = (token = null) => {
+const setAuthorizationHeader = (token = null, options = {}) => {
+  const { persist = false } = options;
+
   if (token) {
-    sessionStorage.setItem("token", token);
+    const storage = persist ? localStorage : sessionStorage;
+    storage.setItem("token", token);
+
+    if (persist) {
+      localStorage.setItem("rememberMe", "true");
+    } else {
+      localStorage.removeItem("rememberMe");
+    }
+
     axios.defaults.headers.common.authorization = `Bearer ${token}`;
   } else {
     delete axios.defaults.headers.common.authorization;
+    sessionStorage.removeItem("token");
+    localStorage.removeItem("token");
+    localStorage.removeItem("rememberMe");
   }
 };
 
